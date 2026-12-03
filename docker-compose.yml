@@ -1,0 +1,14 @@
+name: stanley-parcialpbd-mongodb
+services:
+  aplicacion:
+    build: .
+    image: stanley-parcialpbd-mongodb
+    container_name: U20240542_U20241208
+    ports:
+      - "9052:3000"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - /app/node_modules
+    restart: unless-stopped
